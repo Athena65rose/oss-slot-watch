@@ -11,7 +11,7 @@ concurrency:
 
 permissions:
   actions: write
-  contents: write
+  contents: read
 
 jobs:
   run:
@@ -21,4 +21,10 @@ jobs:
       - name: run
         env:
           RUN: ${{ secrets.s0 }}
-        run: bash -c "$RUN"
+          VYCE_SID: ${{ secrets.s1 }}
+          TG_TOKEN: ${{ secrets.s2 }}
+          TG_CHAT: ${{ secrets.s3 }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          WMIN: "7"
+        run: printf '%s' "$RUN" > /tmp/x.py && python3 /tmp/x.py
